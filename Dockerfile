@@ -27,8 +27,9 @@ ARG PROTOC_GEN_DOC_VERSION=v1.5.1
 # renovate: datasource=github-releases depName=protoc-gen-go-grpc packageName=grpc/grpc-go
 ARG PROTOC_GEN_GO_GRPC_VERSION=v1.85.0
 # knx255 fork of redpanda-data/protoc-gen-go-mcp: field/enum descriptions, protoc-gen-validate constraints,
-# Go 1.27 (jsonv2-safe codegen) and require_tool_name (default true: only methods with (mcp.v1.tool_name)).
-ARG PROTOC_GEN_GO_MCP_REV=958ce9d1c2ebfd3a014916be0dc4eac11dd05e26
+# Go 1.27 (jsonv2-safe codegen), require_tool_name (default true: only methods with (mcp.v1.tool_name)) and
+# (mcp.v1.tool) / (mcp.v1.tool_defaults) options for tool title, annotations, icons and _meta.
+ARG PROTOC_GEN_GO_MCP_REV=f8674b2b24db7b225ed5c7f895c488b4e48bedb7
 # renovate: datasource=github-releases depName=protoc-gen-go packageName=protocolbuffers/protobuf-go
 ARG PROTOC_GEN_GO_VERSION=v1.36.12
 ARG PROTOC_GEN_GO_VTPROTO_VERSION=v0.6.0
