@@ -28,8 +28,9 @@ ARG PROTOC_GEN_DOC_VERSION=v1.5.1
 ARG PROTOC_GEN_GO_GRPC_VERSION=v1.85.0
 # knx255 fork of redpanda-data/protoc-gen-go-mcp: field/enum descriptions, protoc-gen-validate constraints,
 # Go 1.27 (jsonv2-safe codegen), require_tool_name (default true: only methods with (mcp.v1.tool_name)) and
-# (mcp.v1.tool) / (mcp.v1.tool_defaults) options for tool title, annotations, icons and _meta.
-ARG PROTOC_GEN_GO_MCP_REV=f8674b2b24db7b225ed5c7f895c488b4e48bedb7
+# (mcp.v1.tool) / (mcp.v1.tool_defaults) options for tool title, annotations, icons and _meta;
+# module path renamed to github.com/knx255/protoc-gen-go-mcp.
+ARG PROTOC_GEN_GO_MCP_REV=3edbb89220d11c3f7b61a4cf9bcca9dd139eab78
 # renovate: datasource=github-releases depName=protoc-gen-go packageName=protocolbuffers/protobuf-go
 ARG PROTOC_GEN_GO_VERSION=v1.36.12
 ARG PROTOC_GEN_GO_VTPROTO_VERSION=v0.6.0
@@ -154,10 +155,10 @@ RUN xx-verify /out/usr/bin/protoc-gen-go
 
 
 FROM --platform=$BUILDPLATFORM go_host AS protoc_gen_go_mcp
-RUN mkdir -p ${GOPATH}/src/github.com/redpanda-data/protoc-gen-go-mcp
+RUN mkdir -p ${GOPATH}/src/github.com/knx255/protoc-gen-go-mcp
 ARG PROTOC_GEN_GO_MCP_REV
-RUN curl -sSL https://api.github.com/repos/knx255/protoc-gen-go-mcp/tarball/${PROTOC_GEN_GO_MCP_REV} | tar xz --strip 1 -C ${GOPATH}/src/github.com/redpanda-data/protoc-gen-go-mcp
-WORKDIR ${GOPATH}/src/github.com/redpanda-data/protoc-gen-go-mcp
+RUN curl -sSL https://api.github.com/repos/knx255/protoc-gen-go-mcp/tarball/${PROTOC_GEN_GO_MCP_REV} | tar xz --strip 1 -C ${GOPATH}/src/github.com/knx255/protoc-gen-go-mcp
+WORKDIR ${GOPATH}/src/github.com/knx255/protoc-gen-go-mcp
 RUN go mod download
 ARG TARGETPLATFORM
 RUN xx-go --wrap
